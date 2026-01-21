@@ -429,7 +429,7 @@
 
 /* ======= تحسين أزرار الخيارات لمزيد من التباعد والوضوح ======= */
 /* ======= Unified Transparent Button Style ======= */
-#options button, .bot-msg button, #calculator button {
+#options button, .bot-msg button {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.85), /* أبيض مطفأ */
@@ -453,7 +453,9 @@
     transform 0.2s ease,
     border-color 0.3s ease;
 }
-
+#calculator button {
+  background-color: #022938;
+}
 /* Hover */
 #options button:hover, .bot-msg button:hover, #calculator button:hover {
   background: linear-gradient(
@@ -535,13 +537,13 @@
 
 /* زر حساب */
 #calculator button:first-child {
-  background-color: #4f46e5; /* indigo-600 */
-  color: white;
+  background-color: #0b1f57; /* أزرق غامق */
+  color: white; /* نص أبيض */
   border: none;
 }
 
 #calculator button:first-child:hover {
-  background-color: #4338ca; /* indigo-700 */
+  background-color: #102450; /* أزرق داكن عند المرور */
 }
 
 /* زر اللغة */
