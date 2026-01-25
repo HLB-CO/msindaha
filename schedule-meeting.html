@@ -139,21 +139,301 @@
 </nav>
 <!-- END nav -->
 
-<!-- Cal inline embed code begins -->
-<div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-general-consultation-msindaha"></div>
+<div class="ms-sched-section">
+
+  <!-- Decorative Background -->
+  <div class="ms-sched-bg-decor">
+    <div class="ms-sched-circle1"></div>
+    <div class="ms-sched-circle2"></div>
+    <div class="ms-sched-triangle"></div>
+  </div>
+
+  <!-- Header -->
+  <div class="ms-sched-container">
+    <h1 class="ms-sched-title">Schedule a Meeting</h1>
+    <p class="ms-sched-subtitle">Select the type of meeting to view availability</p>
+
+    <!-- Tabs -->
+    <div class="ms-sched-tabs">
+      <button class="ms-sched-tab-btn" id="ms-sched-btn-client" onclick="msSchedOpen('client')">
+        <i class="fas fa-handshake"></i>Schedule a Consultation with Msindaha
+      </button>
+      <button class="ms-sched-tab-btn" id="ms-sched-btn-team" onclick="msSchedOpen('team')">
+        <i class="fas fa-users"></i> Internal Meeting 
+      </button>
+    </div>
+
+    <!-- Schedule Containers -->
+    <div class="ms-sched-content">
+      <div id="ms-sched-client" class="ms-sched-box"></div>
+      <div id="ms-sched-team" class="ms-sched-box"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Section */
+.ms-sched-section {
+  position: relative;
+  padding: 80px 20px;
+  background: linear-gradient(120deg, #f0f4ff, #ffffff);
+  border-radius: 16px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Decorative Background Shapes */
+.ms-sched-bg-decor .ms-sched-circle1,
+.ms-sched-bg-decor .ms-sched-circle2,
+.ms-sched-bg-decor .ms-sched-triangle {
+  position: absolute;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Circle 1 */
+.ms-sched-bg-decor .ms-sched-circle1 {
+  width: 120px;
+  height: 120px;
+  background-color: #0a2342;
+  border-radius: 50%;
+  top: -60px;
+  left: 10%;
+}
+
+/* Circle 2 */
+.ms-sched-bg-decor .ms-sched-circle2 {
+  width: 200px;
+  height: 200px;
+  background-color: #1e3a8a;
+  border-radius: 50%;
+  bottom: -100px;
+  right: 15%;
+}
+
+/* Triangle */
+.ms-sched-bg-decor .ms-sched-triangle {
+  width: 0;
+  height: 0;
+  border-left: 80px solid transparent;
+  border-right: 80px solid transparent;
+  border-bottom: 120px solid #0a2342;
+  top: 30%;
+  right: 5%;
+  transform: rotate(30deg);
+}
+
+/* Container */
+.ms-sched-container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2; /* above decorations */
+}
+
+/* Header */
+.ms-sched-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0a2342;
+  margin-bottom: 8px;
+}
+
+.ms-sched-subtitle {
+  font-size: 1rem;
+  color: #4a4a4a;
+  margin-bottom: 40px;
+}
+
+/* Tabs */
+.ms-sched-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px; /* space between buttons */
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.ms-sched-tab-btn {
+  flex: 1;
+  min-width: 150px;
+  background: #374151; /* Dark Gray */
+  border: none;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e5e7eb; /* Light gray text */
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.ms-sched-tab-btn i {
+  font-size: 16px;
+}
+
+.ms-sched-tab-btn:hover {
+  background: #033670; /* Dark Blue */
+  color: #ffffff;
+}
+
+.ms-sched-tab-btn.active {
+  background: #1e3a8a; /* Dark Blue */
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(30,58,138,0.35);
+}
+
+/* Schedule Box */
+.ms-sched-box {
+  display: none;
+  min-height: 700px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+  background: #ffffff;
+  animation: ms-sched-fadeUp 0.5s ease forwards;
+  margin-top: 20px;
+}
+
+@keyframes ms-sched-fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ms-sched-box iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 12px;
+}
+</style>
+
 <script type="text/javascript">
-  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-Cal("init", "general-consultation-msindaha", {origin:"https://app.cal.com"});
+  // ================= Page Load + Lazy Load Calendars =================
+  
+  // Lazy Load Cal.com
+  if (!window.msSchedCalLoaded) {
+    (function(C,A,L){
+      let p = function(a,ar){a.q.push(ar)};
+      let d = C.document;
+      C.Cal = C.Cal || function(){
+        let cal = C.Cal;
+        let ar = arguments;
+        if(!cal.loaded){
+          cal.ns = {}; cal.q = cal.q||[];
+          d.head.appendChild(d.createElement("script")).src = A;
+          cal.loaded = true;
+        }
+        if(ar[0]===L){
+          const api=function(){p(api,arguments)};
+          const namespace=ar[1];
+          api.q=api.q||[];
+          if(typeof namespace==="string"){
+            cal.ns[namespace]=cal.ns[namespace]||api;
+            p(cal.ns[namespace],ar);
+            p(cal,["initNamespace",namespace]);
+          }else p(cal,ar);
+          return;
+        }
+        p(cal,ar);
+      };
+    })(window,"https://app.cal.com/embed/embed.js","init");
+    window.msSchedCalLoaded = true;
+  }
 
-  Cal.ns["general-consultation-msindaha"]("inline", {
-    elementOrSelector:"#my-cal-inline-general-consultation-msindaha",
-    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"},
-    calLink: "msindaha/general-consultation-msindaha",
+  let msSchedLoaded = { client: false, team: false };
+
+  function msSchedOpen(type) {
+    // Buttons Active
+    document.querySelectorAll('.ms-sched-tab-btn').forEach(btn => btn.classList.remove('active'));
+    const activeBtn = document.getElementById('ms-sched-btn-' + type);
+    activeBtn.classList.add('active');
+
+    // Click Effect
+    activeBtn.classList.add('ms-btn-click');
+    setTimeout(()=> activeBtn.classList.remove('ms-btn-click'), 200);
+
+    // Hide All Boxes
+    document.querySelectorAll('.ms-sched-box').forEach(box => {
+      box.style.display = 'none';
+      box.classList.remove('ms-box-show');
+    });
+
+    // Show Selected Box with Animation
+    const container = document.getElementById('ms-sched-' + type);
+    container.style.display = 'block';
+    setTimeout(()=> container.classList.add('ms-box-show'), 50);
+
+    // Lazy Load Calendar
+    if(!msSchedLoaded[type]){
+      if(type==='client'){
+        Cal("init","general-consultation-msindaha",{origin:"https://app.cal.com"});
+        Cal.ns["general-consultation-msindaha"]("inline",{
+          elementOrSelector:"#ms-sched-client",
+          config:{layout:"month_view",useSlotsViewOnSmallScreen:true,theme:"light"},
+          calLink:"msindaha/general-consultation-msindaha"
+        });
+        Cal.ns["general-consultation-msindaha"]("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view"});
+      }
+      if(type==='team'){
+        Cal("init","internal-team-meeting",{origin:"https://app.cal.com"});
+        Cal.ns["internal-team-meeting"]("inline",{
+          elementOrSelector:"#ms-sched-team",
+          config:{layout:"month_view",useSlotsViewOnSmallScreen:true,theme:"light"},
+          calLink:"msindaha/internal-team-meeting"
+        });
+        Cal.ns["internal-team-meeting"]("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view"});
+      }
+      msSchedLoaded[type] = true;
+    }
+  }
+
+  // ================= Page Load Dynamic Animation =================
+  document.addEventListener("DOMContentLoaded", () => {
+    // Animate Title
+    const title = document.querySelector('.ms-sched-title');
+    if(title){
+      title.style.opacity = 0;
+      title.style.transform = 'translateY(20px)';
+      setTimeout(() => {
+        title.style.transition = 'all 0.6s ease-out';
+        title.style.opacity = 1;
+        title.style.transform = 'translateY(0)';
+      }, 100);
+    }
+
+    // Animate Subtitle
+    const subtitle = document.querySelector('.ms-sched-subtitle');
+    if(subtitle){
+      subtitle.style.opacity = 0;
+      subtitle.style.transform = 'translateY(20px)';
+      setTimeout(() => {
+        subtitle.style.transition = 'all 0.6s ease-out';
+        subtitle.style.opacity = 1;
+        subtitle.style.transform = 'translateY(0)';
+      }, 300);
+    }
+
+    // Animate Buttons
+    const buttons = document.querySelectorAll('.ms-sched-tab-btn');
+    buttons.forEach((btn, index) => {
+      btn.style.opacity = 0;
+      btn.style.transform = 'translateY(20px)';
+      setTimeout(() => {
+        btn.style.transition = 'all 0.5s ease-out';
+        btn.style.opacity = 1;
+        btn.style.transform = 'translateY(0)';
+      }, 500 + index * 150); // staggered animation
+    });
   });
-
-  Cal.ns["general-consultation-msindaha"]("ui", {"theme":"light","hideEventTypeDetails":false,"layout":"month_view"});
-  </script>
-  <!-- Cal inline embed code ends -->
+</script>
 
 <footer class="footer">
   <div class="container-fluid px-lg-5">
@@ -288,4 +568,3 @@ Cal("init", "general-consultation-msindaha", {origin:"https://app.cal.com"});
 
 </body>
 </html>
-
