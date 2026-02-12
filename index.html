@@ -1431,10 +1431,11 @@ branches.forEach(branch => {
   buttonsGrid.appendChild(btn);
 });
 
-function showCountry(id, country, lat, lng, autoScroll = true) {
+function showCountry(id, country, lat, lng) {
   const box = document.getElementById('country-details');
   const data = countryDetails[country];
 
+  // تأثير الانتقال للصندوق
   box.style.opacity = 0;
   box.style.transform = "translateY(20px)";
   
@@ -1450,38 +1451,36 @@ function showCountry(id, country, lat, lng, autoScroll = true) {
     box.style.transform = "translateY(0)";
   }, 200);
 
+  // تحريك الخريطة إلى وسط div مع animation سلس
   map.flyTo([lat, lng], 6, { animate: true, duration: 1.5 });
 
+  // فتح الـ popup بعد وصول الخريطة إلى المركز
   setTimeout(() => {
     markers[id].openPopup();
   }, 1600);
 
+  // ضبط الزر النشط
   document.querySelectorAll('.country-button').forEach(btn => btn.classList.remove('active'));
   const clickedButton = Array.from(document.querySelectorAll('.country-button'))
     .find(btn => btn.textContent.trim() === country);
   if (clickedButton) clickedButton.classList.add('active');
 
-  // ===== Scroll فقط إذا autoScroll = true =====
-  if (autoScroll) {
-    const mapSection = document.getElementById('map');
-    const detailsSection = document.getElementById('country-details');
-    const containerTop = mapSection.getBoundingClientRect().top + window.scrollY;
-    const containerHeight = mapSection.offsetHeight + detailsSection.offsetHeight;
-    const scrollTo = containerTop - (window.innerHeight / 2) + (containerHeight / 2) - 500;
-
-    window.scrollTo({
-      top: scrollTo,
-      behavior: 'smooth'
-    });
-  }
+  // ===== Scroll تلقائي للـ map + details =====
+  const mapSection = document.getElementById('map');
+  const detailsSection = document.getElementById('country-details');
+  const containerTop = mapSection.getBoundingClientRect().top + window.scrollY;
+  const containerHeight = mapSection.offsetHeight + detailsSection.offsetHeight;
+const scrollTo = containerTop - (window.innerHeight / 2) + (containerHeight / 2) - 500; // قلل 100px
+  
+  window.scrollTo({
+    top: scrollTo,
+    behavior: 'smooth'
+  });
 }
-
 
 document.addEventListener("DOMContentLoaded", () => {
   const jordan = branches.find(b => b.country === 'Jordan');
-  if (jordan) showCountry(jordan.id, jordan.country, jordan.lat, jordan.lng, false); // ⛔ بدون Scroll
-});
-
+  if (jordan) showCountry(jordan.id, jordan.country, jordan.lat, jordan.lng);
 
   // تأثير الظهور للأزرار
   const buttons = document.querySelectorAll('.country-button');
