@@ -185,4 +185,3 @@ $('.carousel-testimony').owlCarousel({
 	setActiveNavbar();
 
 })(jQuery);
-
