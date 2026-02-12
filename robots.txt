@@ -1,4 +1,9 @@
+# Allow all search engines to crawl the site
 User-agent: *
 Disallow:
 
+# Link to the sitemap for faster indexing
 Sitemap: https://www.msindaha.com/sitemap.xml
+
+# Optional: Crawl-delay (in seconds) if needed
+# Crawl-delay: 5
