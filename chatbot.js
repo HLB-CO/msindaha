@@ -37,20 +37,36 @@ toggleBtn.addEventListener('click', () => {
     historyStack = [];
     optionSelected = false;
 
-    // حفظ الحالة مغلقة
+ // تعريف الدالة خارج أي event listener
+function checkCountryInsideBot() {
+  const country = document.getElementById("country")?.value;
+  const comingSoon = document.getElementById("comingSoonMessage");
+  const calcFields = document.getElementById("calculatorFields");
+  if (!country) return;
+  if (country !== "Jordan") {
+    comingSoon.style.display = "block";
+    calcFields.style.display = "none";
+  } else {
+    comingSoon.style.display = "none";
+    calcFields.style.display = "block";
+  }
+}
+
+// مثال على استخدام الدالة داخل listener
+toggleBtn.addEventListener('click', () => {
+  if (chatbot.style.display === "none" || chatbot.style.display === "") {
+    chatbot.style.display = "flex";
+    historyStack = [];
+    optionSelected = false;
+    botMessage("How can I help you?", showMainOptions);
+
+    // تنادي الدالة هنا فقط
+    checkCountryInsideBot();
+
+    localStorage.setItem("chatbotState", "open");
+  } else {
+    chatbot.style.display = "none";
     localStorage.setItem("chatbotState", "closed");
-  function checkCountryInsideBot() {
-    const country = document.getElementById("country")?.value;
-    const comingSoon = document.getElementById("comingSoonMessage");
-    const calcFields = document.getElementById("calculatorFields");
-    if (!country) return;
-    if (country !== "Jordan") {
-      comingSoon.style.display = "block";
-      calcFields.style.display = "none";
-    } else {
-      comingSoon.style.display = "none";
-      calcFields.style.display = "block";
-    }
   }
 });
 
