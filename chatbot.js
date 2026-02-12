@@ -298,57 +298,55 @@ case 'calculator':
   });
   break;
 
+case 'peo': botMessage("We serve as the employer for tax purposes...",()=>{},"peo.html"); break;
+case 'payroll': botMessage("Payroll System includes all functions...",()=>{},"payroll.html"); break;
+case 'hr': botMessage("Human Resource System includes all functions...",()=>{},"hr.html"); break;
+case 'general': botMessage("General Services information.",()=>{},"https://www.hlbjordan.com/services/general/"); break;
+case 'accounting': botMessage("Accounting Services information.",()=>{},"https://www.hlbjordan.com/services/Accounting/"); break;
+case 'audit': botMessage("Audit Services information.",()=>{},"https://www.hlbjordan.com/services/audit/"); break;
+case 'tax': botMessage("Tax Services information.",()=>{},"https://www.hlbjordan.com/services/tax/"); break;
+}
 
+historyStack.push(content.innerHTML);
+optionSelected = false;
+}
 
-      case 'peo': botMessage("We serve as the employer for tax purposes...",()=>{},"peo.html"); break;
-      case 'payroll': botMessage("Payroll System includes all functions...",()=>{},"payroll.html"); break;
-      case 'hr': botMessage("Human Resource System includes all functions...",()=>{},"hr.html"); break;
-      case 'general': botMessage("General Services information.",()=>{},"https://www.hlbjordan.com/services/general/"); break;
-      case 'accounting': botMessage("Accounting Services information.",()=>{},"https://www.hlbjordan.com/services/Accounting/"); break;
-      case 'audit': botMessage("Audit Services information.",()=>{},"https://www.hlbjordan.com/services/audit/"); break;
-      case 'tax': botMessage("Tax Services information.",()=>{},"https://www.hlbjordan.com/services/tax/"); break;
-    }
-    historyStack.push(content.innerHTML);
-    optionSelected = false;
-  }
+function goBack() {
+  content.innerHTML = "";
+  historyStack = [];
+  optionSelected = false;
+  backBtn.classList.add('hidden');
+  botMessage("How can I help you?", showMainOptions);
+}
 
-  function goBack() {
-    content.innerHTML = "";
-    historyStack = [];
-    optionSelected = false;
-    backBtn.classList.add('hidden');
-    botMessage("How can I help you?", showMainOptions);
-  }
+function scrollToBottom(){ content.scrollTop = content.scrollHeight; }
 
-  function scrollToBottom(){ content.scrollTop = content.scrollHeight; }
+function playPopSound(){
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(220, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(400, ctx.currentTime + 0.15);
+  gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.1, ctx.currentTime + 0.1);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(ctx.currentTime);
+  osc.stop(ctx.currentTime + 0.25);
+}
 
-  function playPopSound(){
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(220, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(400, ctx.currentTime + 0.15);
-    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.1, ctx.currentTime + 0.1);
-    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(ctx.currentTime);
-    osc.stop(ctx.currentTime + 0.25);
-  }
+setTimeout(() => {
+  chatbot.classList.add("show");
+  const bubble = document.createElement('div');
+  bubble.className = 'msg bot-msg tilt';
+  bubble.textContent = "How can I help you?";
+  content.appendChild(bubble);
+  scrollToBottom();
+  setTimeout(showMainOptions, 800);
+}, 500);
 
-  setTimeout(() => {
-    chatbot.classList.add("show");
-    const bubble = document.createElement('div');
-    bubble.className = 'msg bot-msg tilt';
-    bubble.textContent = "How can I help you?";
-    content.appendChild(bubble);
-    scrollToBottom();
-    setTimeout(showMainOptions, 800);
-  }, 500);
-
-});
 function changeLanguage() {
   const calc = document.getElementById("calculator");
   if (!calc) return;
@@ -365,7 +363,6 @@ function changeLanguage() {
   const socialOptions = calc.querySelectorAll("#registration option");
 
   if (calc.classList.contains("lang-en")) {
-    // التحويل للعربية
     calc.classList.remove("lang-en");
     calc.classList.add("lang-ar");
     calc.setAttribute("dir", "rtl");
@@ -386,7 +383,6 @@ function changeLanguage() {
     socialOptions[2].textContent = "متقاعد";
 
   } else {
-    // التحويل للإنجليزية
     calc.classList.remove("lang-ar");
     calc.classList.add("lang-en");
     calc.setAttribute("dir", "ltr");
@@ -434,32 +430,40 @@ function calculate() {
   let exemptions = status === "single" ? 9000 : 18000;
 
   if (children > 0) {
-    if (children > 3) {
-      alert("Max children exemption is for 3 children.");
-      exemptions += 3000;
-    } else {
-      exemptions += children * 1000;
-    }
+    exemptions += Math.min(children, 3) * 1000;
+    if (children > 3) alert("Max children exemption is for 3 children.");
   }
 
   const taxableBase = Math.max(annualSalary - exemptions, 0);
 
-  // الشرائح
+  // حساب الضريبة بالشرائح بدقة
   let tax = 0;
-  let taxableIncome = taxableBase;
-  if (taxableIncome > 20000) { tax += (taxableIncome - 20000) * 0.25; taxableIncome = 20000; }
-  if (taxableIncome > 15000) { tax += (taxableIncome - 15000) * 0.20; taxableIncome = 15000; }
-  if (taxableIncome > 10000) { tax += (taxableIncome - 10000) * 0.15; taxableIncome = 10000; }
-  if (taxableIncome > 5000)  { tax += (taxableIncome - 5000)  * 0.10; taxableIncome = 5000; }
-  if (taxableIncome > 0)     { tax += taxableIncome * 0.05; }
+  let remaining = taxableBase;
+  const brackets = [
+    { limit: 5000, rate: 0.05 },
+    { limit: 10000, rate: 0.10 },
+    { limit: 15000, rate: 0.15 },
+    { limit: 20000, rate: 0.20 },
+    { limit: Infinity, rate: 0.25 }
+  ];
+  let lower = 0;
+  for (const bracket of brackets) {
+    if (remaining > 0) {
+      const taxableAmount = Math.min(remaining, bracket.limit - lower);
+      tax += taxableAmount * bracket.rate;
+      remaining -= taxableAmount;
+      lower = bracket.limit;
+    } else break;
+  }
 
   const monthlyTax = tax / 12;
 
-  // الضمان
+  // الضمان الاجتماعي مع 3612
   let maxSalary;
   if (registration === "retired") maxSalary = 0;
   else if (registration === "before2009") maxSalary = 5000;
-  else maxSalary = 3612;
+  else if (registration === "after2009") maxSalary = 3612; // الثابت مضبوط
+  else maxSalary = salary;
 
   const ssSalary = Math.min(salary, maxSalary);
   const employeeSS = ssSalary * 0.075;
@@ -467,18 +471,21 @@ function calculate() {
 
   resultsDiv.classList.remove("hidden");
   resultsDiv.innerHTML = `
-    <p><b>Annual Salary:</b> ${annualSalary.toFixed(2)}</p>
-    <p><b>Exemptions:</b> ${exemptions.toFixed(2)}</p>
-    <p><b>Taxable Income:</b> ${taxableBase.toFixed(2)}</p>
-    <p><b>Annual Tax:</b> ${tax.toFixed(2)}</p>
-    <p><b>Monthly Tax:</b> ${monthlyTax.toFixed(2)}</p>
-    <p><b>Employee Social Security:</b> ${employeeSS.toFixed(2)}</p>
-    <p><b>Employer Social Security:</b> ${employerSS.toFixed(2)}</p>
+    <p><b>Annual Salary:</b> ${annualSalary.toFixed(4)}</p>
+    <p><b>Exemptions:</b> ${exemptions.toFixed(4)}</p>
+    <p><b>Taxable Income:</b> ${taxableBase.toFixed(4)}</p>
+    <p><b>Annual Tax:</b> ${tax.toFixed(4)}</p>
+    <p><b>Monthly Tax:</b> ${monthlyTax.toFixed(4)}</p>
+    <p><b>Employee Social Security:</b> ${employeeSS.toFixed(4)}</p>
+    <p><b>Employer Social Security:</b> ${employerSS.toFixed(4)}</p>
   `;
 }
+
 const bubble = document.createElement('div');
 bubble.className = 'msg bot-msg relative';
-bubble.style.color = "#000000"; // اللون الجديد
+bubble.style.color = "#000000";
 bubble.innerHTML = '<span class="typing-text"></span><span class="cursor">|</span>';
 
+
 // ====================================
+
