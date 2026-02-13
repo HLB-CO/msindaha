@@ -185,3 +185,9 @@ $('.carousel-testimony').owlCarousel({
 	setActiveNavbar();
 
 })(jQuery);
+const link = document.createElement('link');
+link.rel = 'icon';
+link.type = 'image/png';
+link.href = 'https://res.cloudinary.com/dvrjapxpd/image/upload/v1753145764/M__2_-removebg-preview_dcd1jg.png';
+document.head.appendChild(link);
+
